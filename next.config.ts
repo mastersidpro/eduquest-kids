@@ -1,7 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  async redirects() {
+    return [{ source: "/", destination: "/en", permanent: false }];
+  },
   experimental: {
     agentFeedback: true,
   },
@@ -9,9 +11,9 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   turbopack: {
     rules: {
-      "*.css": {
+      "*.tailwind.css": {
         loaders: ["@tailwindcss/turbopack"],
-        as: "*.css",
+        as: "*.tailwind.css",
       },
     },
   },
