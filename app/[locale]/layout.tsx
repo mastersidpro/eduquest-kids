@@ -17,7 +17,7 @@ export async function generateMetadata({
       ? "EduQuest Kids – Masayang Pag-aaral sa Dalawang Wika"
       : "EduQuest Kids – Fun Bilingual Learning for Kids";
   return {
-    metadataBase: new URL("https://eduquestkids.com"),
+    metadataBase: new URL("https://eduquest-kids-weld.vercel.app"),
     title,
     description:
       locale === "fil"
