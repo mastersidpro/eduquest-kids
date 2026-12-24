@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import "@fontsource-variable/nunito";
 import "../globals.css";
+import { GoogleAnalytics } from "@next/third-parties/google";
 
 export function generateStaticParams() {
   return [{ locale: "en" }, { locale: "fil" }];
@@ -40,6 +41,9 @@ export default async function Layout({
   return (
     <html lang={locale}>
       <body>{children}</body>
+      {/* <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID!} /> */}
+      <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID!} />
+      <GoogleAnalytics gaId="GTM-KNDP6R2N" />
     </html>
   );
 }

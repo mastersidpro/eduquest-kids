@@ -56,6 +56,7 @@ export default function Navigation({ filipino }: { filipino: boolean }) {
         </div>
         <a
           className="pill"
+          // href={process.env.NEXT_PUBLIC_APK}
           href="https://drive.google.com/file/d/1HsyFWEZCl-58FCrRj-KnPiKqz3vbFbJi/view?usp=drive_link"
           target="_blank"
           rel="noopener noreferrer"
