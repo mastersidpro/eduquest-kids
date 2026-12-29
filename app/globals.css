@@ -79,6 +79,9 @@ header button {
   background: #ffda53;
   box-shadow: 0 4px #f1ad23;
 }
+.bar .pill {
+  flex-shrink: 0;
+}
 .pill:hover {
   background: #ffe477;
 }
@@ -517,6 +520,19 @@ footer a:first-child {
   align-items: center;
   gap: 6px;
 }
+@media (1050px < width <= 1220px) {
+  .bar {
+    gap: 12px;
+  }
+  .bar nav {
+    gap: 14px;
+    white-space: nowrap;
+  }
+  .bar .pill {
+    font-size: 15px;
+    padding-inline: 14px;
+  }
+}
 @media (max-width: 1050px) {
   header button {
     display: block;
@@ -601,7 +617,14 @@ footer a:first-child {
     width: 145px;
   }
   .bar .pill {
-    display: none;
+    padding: 12px;
+  }
+  .bar .pill span {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
   }
   .languages a {
     padding: 4px 7px;

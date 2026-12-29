@@ -1,6 +1,6 @@
 export default function robots() {
   return {
     rules: { userAgent: "*", allow: "/" },
-    sitemap: "https://eduquestkids.com/sitemap.xml",
+    sitemap: "https://eduquest-kids-weld.vercel.app/sitemap.xml",
   };
 }

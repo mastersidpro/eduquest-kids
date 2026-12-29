@@ -54,9 +54,16 @@ export default function Navigation({ filipino }: { filipino: boolean }) {
             </a>
           ))}
         </div>
-        <a className="pill" href="#download" onClick={() => setOpen(false)}>
-          <Download size={18} />
-          {filipino ? "I-download" : "Download"}
+        <a
+          className="pill"
+          // href={process.env.NEXT_PUBLIC_APK}
+          href="https://drive.google.com/file/d/1HsyFWEZCl-58FCrRj-KnPiKqz3vbFbJi/view?usp=drive_link"
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={() => setOpen(false)}
+        >
+          <Download size={18} aria-hidden="true" />
+          <span>{filipino ? "I-download ang APK" : "Download APK"}</span>
         </a>
         <button
           aria-label="Menu"
