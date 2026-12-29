@@ -1,36 +1,46 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# EduQuest Kids website
 
-## Getting Started
+EduQuest Kids is an English and Filipino learning app for children ages 3–5. This repository contains its public website, built with Next.js 16 (App Router), React 19, and TypeScript.
 
-First, run the development server:
+Families can preview seven subjects and the Number Quiz, explore the parent dashboard, and download the Android APK from Google Drive. The site uses screenshots from the mobile app with sample progress.
+
+## Run locally
+
+Use Node.js 24 and npm. From the repository root, run
 
 ```bash
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [English](http://localhost:3000/en) or [Filipino](http://localhost:3000/fil). The root URL redirects to `/en`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Check and preview changes
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run lint
+npm run build
+npm start
+```
 
-## Learn More
+Run lint separately from the production build. The preview server uses port 3000 by default, so stop the development server first.
 
-To learn more about Next.js, take a look at the following resources:
+## Update the website
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Keep English and Filipino copy together in the component that renders it. Check both routes after changing text or screenshots.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| What to change | Where to edit |
+| --- | --- |
+| Landing page, FAQs, and store badges | `app/[locale]/page.tsx` |
+| Language switcher and Google Drive APK link | `app/navigation.tsx` |
+| Subject and quiz previews | `app/modules.tsx` |
+| Parent dashboard tabs | `app/parent-preview.tsx` |
+| Site styles and responsive layouts | `app/globals.css` |
+| Page titles, descriptions, and analytics | `app/[locale]/layout.tsx` |
 
-## Deploy on Vercel
+Use matching filenames in `public/screenshots/` for English and `public/screenshots/fil/` for Filipino. See the [asset guide](public/README.md) for screenshot dimensions, logos, and subject illustrations.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Deployment
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Set `NEXT_PUBLIC_GA_ID` to the Google Analytics measurement ID before building. For local development, use `.env.local`. The layout also passes a hardcoded Google Tag Manager ID to a second Google Analytics component, so changing the environment variable affects only the first component.
+- If the production domain changes, update `metadataBase` in `app/[locale]/layout.tsx` and the URLs in `app/sitemap.ts` and `app/robots.ts`.
